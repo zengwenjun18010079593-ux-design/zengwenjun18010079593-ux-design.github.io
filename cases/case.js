@@ -1,5 +1,6 @@
 const projects=window.SITE.projects;const id=new URLSearchParams(location.search).get('project')||'fin-agent';const project=projects.find(p=>p.id===id);const $=s=>document.querySelector(s);
 if(!project){$('#case-title').textContent='没有找到这个项目';$('#case-intro').textContent='请通过左上角返回作品首页。';$('.case-toolbar').hidden=true;$('.case-next').hidden=true;}else{
+document.body.dataset.project=project.id;
 document.title=project.subtitle+' — 曾文军';$('#case-category').textContent=project.category;$('#case-title').textContent=project.name;$('#case-intro').textContent=project.intro;$('#case-description').textContent=project.description;$('#case-scope').textContent=project.scope;$('#case-year').textContent=project.year;$('#page-count').textContent=project.pages.length+' 页';
 const dialog=$('#image-dialog'),zoom=$('#zoom-image'),zoomContent=$('.zoom-content');let lastTrigger=null;
 project.pages.forEach((p,i)=>{
@@ -11,6 +12,7 @@ project.pages.forEach((p,i)=>{
  if(p.notes){const section=document.createElement('section');section.className='note-entry';section.id='note-'+(i+1);const heading=document.createElement('h3');heading.textContent=String(i+1).padStart(2,'0')+' · '+p.title;const note=document.createElement('p');note.textContent=p.notes;section.append(heading,note);$('#notes-content').append(section);}
  $('#case-pages').append(figure);const option=document.createElement('option');option.value=figure.id;option.textContent=(i+1)+' · '+p.title;$('#page-picker').append(option);
 });
+enhanceCasePagePicker($('#page-picker'));
 $('#page-picker').addEventListener('change',e=>{const target=document.getElementById(e.target.value);target.scrollIntoView({behavior:'instant'});history.replaceState(null,'','#'+target.id);});
 const hasNotes=project.pages.some(p=>p.notes);$('#notes-toggle').hidden=!hasNotes;
 const notesDialog=$('#notes-dialog');
@@ -19,5 +21,5 @@ $('#notes-close').addEventListener('click',()=>notesDialog.close());
 notesDialog.addEventListener('close',()=>{document.body.style.overflow='';$('#notes-toggle').focus({preventScroll:true});});
 $('#zoom-close').addEventListener('click',()=>dialog.close());$('#zoom-size').addEventListener('click',()=>{const expanded=zoomContent.classList.toggle('expanded');$('#zoom-size').textContent=expanded?'适应窗口':'放大阅读';zoomContent.scrollTop=0;zoomContent.scrollLeft=0;});dialog.addEventListener('close',()=>{document.body.style.overflow='';zoom.removeAttribute('src');lastTrigger?.focus({preventScroll:true});});
 const next=projects[(projects.indexOf(project)+1)%projects.length];$('#next-project').href='case.html?project='+next.id;$('#next-project').textContent=next.name;
-const initial=location.hash&&document.getElementById(location.hash.slice(1));if(initial)requestAnimationFrame(()=>initial.scrollIntoView({behavior:'instant'}));
+const initial=location.hash&&document.getElementById(location.hash.slice(1));if(initial){$('#page-picker').value=initial.id;requestAnimationFrame(()=>$('#page-picker').dispatchEvent(new Event('change')));}
 }

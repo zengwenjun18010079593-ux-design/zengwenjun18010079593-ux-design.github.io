@@ -2,6 +2,6 @@
 
 此仓库仅保存公开网站的静态发布文件。
 
-网站：https://wenjunceng80-hash.github.io/
+网站：https://zengwenjun18010079593-ux-design.github.io/
 
 开发源码保存在独立私有仓库，网页发布仓库不含开发依赖、服务端文件或访问令牌。
