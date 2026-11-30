@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#b3b6b7"/>
+      <stop offset="1" stop-color="#8d9192"/>
+    </radialGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e6264"/>
+      <stop offset="1" stop-color="#3f4244"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <!-- 人像剪影占位：替换成你的照片 -->
+  <g fill="url(#p)">
+    <ellipse cx="800" cy="360" rx="130" ry="160"/>
+    <path d="M800 540c-230 0-380 130-420 460h840c-40-330-190-460-420-460z"/>
+  </g>
+  <text x="800" y="140" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#ffffff" fill-opacity="0.7" letter-spacing="2">REPLACE WITH YOUR PHOTO · public/images/</text>
+</svg>

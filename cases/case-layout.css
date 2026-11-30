@@ -1,0 +1,23 @@
+/* 四个项目共用：连续铺满原图，保持原始宽高比。 */
+.case-pages { padding: 0; width: 100%; }
+.case-slide { width: 100%; max-width: none; margin: 0; scroll-margin-top: 88px; }
+.case-slide > button { display: block; width: 100%; padding: 0; margin: 0; line-height: 0; border: 0; border-radius: 0; }
+.case-slide > button img { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.case-slide > figcaption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.case-toolbar { padding: 12px clamp(16px, 4vw, 64px); gap: 18px; }
+.case-return { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 40px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; white-space: nowrap; }
+.case-return:hover { background: #f4f4f4; }
+.case-toolbar label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.case-toolbar select { min-width: 0; max-width: min(58vw, 680px); font-size: 14px; }
+#notes-toggle, #page-count { flex: 0 0 auto; white-space: nowrap; font-size: 14px; }
+@media (max-width: 700px) {
+  .case-toolbar { flex-wrap: wrap; gap: 8px 12px; }
+  .case-return { order: 0; }
+  #page-count { order: 1; margin-left: auto; }
+  .case-toolbar label { order: 2; flex-basis: calc(100% - 88px); font-size: 14px; }
+  .case-toolbar select { flex: 1; width: 100%; max-width: 100%; }
+  #notes-toggle { order: 3; }
+  .case-slide { scroll-margin-top: 122px; }
+  .case-heading { padding-bottom: 32px; }
+}
+@media print { .case-pages { padding: 0; } .case-toolbar { display: none; } }
