@@ -1,9 +1,21 @@
-/* 四个项目共用：连续铺满原图，保持原始宽高比。 */
+/* 四个项目共用：保留原始比例，完整图片不超过工具栏下方的可用屏高。 */
+.case-reader { scroll-padding-top: 0; }
+.case-body { --case-toolbar-height: 74px; }
 .case-pages { padding: 0; width: 100%; }
-.case-slide { width: 100%; max-width: none; margin: 0; scroll-margin-top: 88px; }
-.case-slide + .case-slide { border-top: 1px solid #fff; }
-.case-slide > button { display: block; width: 100%; padding: 0; margin: 0; line-height: 0; border: 0; border-radius: 0; }
-.case-slide > button img { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.case-slide { width: 100%; max-width: none; margin: 0; scroll-margin-top: var(--case-toolbar-height); }
+.case-slide + .case-slide { border-top: 4px solid #fff; }
+.case-slide > button { display: block; width: 100%; padding: 0; margin: 0; line-height: 0; border: 0; border-radius: 0; background: transparent; }
+.case-slide > button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: calc((100vh - var(--case-toolbar-height) - 4px) * var(--slide-ratio));
+  max-width: calc((100dvh - var(--case-toolbar-height) - 4px) * var(--slide-ratio));
+  max-height: calc(100vh - var(--case-toolbar-height) - 4px);
+  max-height: calc(100dvh - var(--case-toolbar-height) - 4px);
+  object-fit: contain;
+  margin: 0 auto;
+}
 .case-slide > figcaption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
 .case-toolbar { padding: 12px clamp(16px, 4vw, 64px); gap: 18px; }
 .case-return { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 40px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; white-space: nowrap; }
@@ -111,12 +123,12 @@
   .case-page-options { padding: 7px; border-radius: 18px; }
   .case-page-option { padding: 12px; }
   #notes-toggle { order: 3; }
-  .case-slide { scroll-margin-top: 136px; }
+  .case-body { --case-toolbar-height: 124px; }
   .case-heading { padding-bottom: 32px; }
   .case-body[data-project="fin-agent"] .case-heading { padding-top: 35px; }
 }
 @media (prefers-reduced-motion: reduce) { .case-page-chevron { transition: none; } }
-@media print { .case-pages { padding: 0; } .case-toolbar { display: none; } }
+@media print { .case-pages { padding: 0; } .case-toolbar { display: none; } .case-slide > button img { width: 100%; max-width: 100%; max-height: none; } }
 
 /* 组件工程化：取参考图卡片的深藏蓝，封面文字反白。 */
 .case-body[data-project="systems"] .case-main { padding-top: 0; }
@@ -181,3 +193,45 @@
 @media (prefers-reduced-transparency: reduce) {
   .case-body[data-project] .case-toolbar.is-stuck { background: var(--glass-opaque); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Reading layout: full-width artwork, preview on hover, dock on click. */
+.case-body[data-project="fin-agent"] { --case-surface: #e6edf8; background: var(--case-surface); }
+.case-body[data-project="fin-agent"] .case-topbar, .case-body[data-project="fin-agent"] .case-pages { background: var(--case-surface); }
+.case-body[data-project] .case-toolbar.is-stuck { background: rgba(255,255,255,.82); color: #000; border: 0; box-shadow: none; }
+.case-body[data-project] .case-toolbar.is-stuck .case-return { color: #000; border-color: transparent; }
+.case-reading-layout { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 0; }
+.case-reading-layout .case-pages { min-width: 0; max-width: 100%; }
+.case-reading-layout .case-slide > button img { width: 100%; height: auto; max-width: none; max-height: none; }
+.case-nav-control { position: fixed; z-index: 25; right: 24px; top: calc(var(--case-toolbar-height) + 18px); width: 44px; }
+.case-nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-left: auto; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #000; box-shadow: 0 3px 18px rgba(0,0,0,.1); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); cursor: pointer; }
+.case-nav-toggle:hover, .case-nav-toggle[aria-pressed="true"] { background: #000; color: #fff; }
+.case-nav-toggle:focus-visible { outline: 2px solid #6650ed; outline-offset: 3px; }
+.case-nav-control::after { content: ""; position: absolute; top: 44px; right: 0; width: 100%; height: 14px; }
+.case-anchor-nav { position: absolute; top: 56px; right: 0; width: min(320px,calc(100vw - 32px)); height: calc(100dvh - var(--case-toolbar-height) - 96px); padding: 24px 12px 20px 16px; background: rgba(248,250,255,.9); border: 0; border-radius: 16px; color: #454d64; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); display: flex; flex-direction: column; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .16s ease, transform .16s ease, visibility .16s; box-shadow: 0 8px 32px rgba(0,0,0,.09); }
+.case-nav-control.is-preview .case-anchor-nav, .case-nav-pinned .case-anchor-nav { visibility: visible; opacity: 1; transform: none; }
+.case-nav-pinned .case-reading-layout { grid-template-columns: minmax(0,1fr) clamp(260px,21vw,340px); gap: 20px; padding-right: 20px; }
+.case-nav-pinned .case-nav-control { position: sticky; right: auto; width: 100%; top: calc(var(--case-toolbar-height) + 18px); padding-top: 18px; }
+.case-nav-pinned .case-anchor-nav { position: relative; top: auto; right: auto; margin-top: 12px; width: 100%; box-shadow: none; }
+.case-anchor-heading { display: flex; align-items: center; justify-content: space-between; padding: 0 12px 16px; font-size: 13px; }
+.case-anchor-heading span { color: #8a91a1; font-size: 12px; }
+#case-anchor-links { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c7cddd transparent; }
+#case-anchor-links a { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 6px; margin-bottom: 4px; padding: 10px 12px; border-radius: 6px; font-size: 12px; line-height: 1.55; }
+#case-anchor-links a > span:first-child { color: #8a91a1; }
+#case-anchor-links a:hover { background: rgba(255,255,255,.75); }
+#case-anchor-links a[aria-current="location"] { background: rgba(106,91,238,.1); color: #4a43ba; }
+#case-anchor-links a[aria-current="location"] > span:first-child { color: inherit; }
+.case-toolbar #page-picker[hidden] { display: none; }
+.case-toolbar #page-count { margin-left: auto; }
+@media (max-width: 700px) {
+ .case-toolbar { flex-wrap: nowrap; gap: 8px; padding-inline: 12px; }
+ .case-body { --case-toolbar-height: 66px; }
+ #notes-toggle { order: 0; }
+ #page-count { order: 0; font-size: 12px; }
+ .case-return { padding-inline: 10px; font-size: 12px; }
+ .case-nav-control { right: 16px; }
+ .case-nav-pinned .case-reading-layout { grid-template-columns: minmax(0,1fr); padding: 0; gap: 16px; }
+ .case-nav-pinned .case-nav-control { grid-row: 1; position: relative; top: auto; padding: 12px 16px 0; }
+ .case-nav-pinned .case-anchor-nav { height: min(36dvh,300px); }
+}
+@media print { .case-reading-layout, .case-nav-pinned .case-reading-layout { display: block; padding: 0; } .case-reading-layout .case-slide > button img { width: 100%; max-height: none; } .case-nav-control { display: none; } }
+@media (prefers-reduced-motion: reduce) { .case-anchor-nav { transition: none; } }

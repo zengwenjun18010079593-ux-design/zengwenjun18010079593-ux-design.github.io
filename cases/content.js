@@ -177,9 +177,9 @@ window.SITE = {
         },
         {
           "title": "组织发展",
-          "image": "/case-assets/performance-20261130-02.png",
-          "width": 1920,
-          "height": 1080,
+          "image": "/case-assets/performance-20261201-02.png",
+          "width": 3840,
+          "height": 2160,
           "notes": ""
         },
         {
