@@ -581,7 +581,7 @@ window.SITE = {
       "name": "人才与组织盘点",
       "category": "复杂业务 · 交互设计",
       "color": "#e1e5e1",
-      "cover": "/images/people.jpg",
+      "cover": "/case-assets/talent-20261202-01.png",
       "subtitle": "人才与组织盘点",
       "year": "2025",
       "intro": "让人才被看见，让组织有方向。",
@@ -589,74 +589,95 @@ window.SITE = {
       "scope": "用户研究 / 决策流程 / 交互设计 / 组织可视化",
       "pages": [
         {
-          "title": "为什么要盘点",
-          "image": "/case-assets/page-30.webp",
+          "title": "人才盘点",
+          "image": "/case-assets/talent-20261202-01.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "19→9 步路径",
-          "image": "/case-assets/page-33.webp",
+          "title": "助力管理者识别高潜，做好人才储备",
+          "image": "/case-assets/talent-20261202-02.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "同屏操作与纠偏",
-          "image": "/case-assets/page-34.webp",
+          "title": "盘点核心决策路径",
+          "image": "/case-assets/talent-20261202-03.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "从粗盘到细调",
-          "image": "/case-assets/page-35.webp",
+          "title": "现状与挑战",
+          "image": "/case-assets/talent-20261202-04.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "逐层展开",
-          "image": "/case-assets/page-36.webp",
+          "title": "用户操作路径分析",
+          "image": "/case-assets/talent-20261202-05.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "组织盘点",
-          "image": "/case-assets/page-37.webp",
+          "title": "缩短决策路径：同屏操作与异常纠偏",
+          "image": "/case-assets/talent-20261202-06.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "组织架构一眼定位",
-          "image": "/case-assets/page-38.webp",
+          "title": "缩短决策路径：从粗盘到细调",
+          "image": "/case-assets/talent-20261202-07.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "组织原位编辑",
-          "image": "/case-assets/page-39.webp",
+          "title": "全方位查看信息，提升识别效率",
+          "image": "/case-assets/talent-20261202-08.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
+        },
+        {
+          "title": "战略缺口可视化",
+          "image": "/case-assets/talent-20261202-09.png",
+          "notes": "",
+          "height": 2160,
+          "width": 3840
+        },
+        {
+          "title": "组织全览与关键人岗分析",
+          "image": "/case-assets/talent-20261202-10.png",
+          "notes": "",
+          "height": 2160,
+          "width": 3840
+        },
+        {
+          "title": "改：高效直接，符合预期",
+          "image": "/case-assets/talent-20261202-11.png",
+          "notes": "",
+          "height": 2160,
+          "width": 3840
         },
         {
           "title": "设计页面",
-          "image": "/case-assets/page-40.webp",
+          "image": "/case-assets/talent-20261202-12.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         },
         {
-          "title": "项目成果",
-          "image": "/case-assets/page-41.webp",
+          "title": "盘点整体成果",
+          "image": "/case-assets/talent-20261202-13.png",
           "notes": "",
-          "height": 810,
-          "width": 1440
+          "height": 2160,
+          "width": 3840
         }
       ]
     }

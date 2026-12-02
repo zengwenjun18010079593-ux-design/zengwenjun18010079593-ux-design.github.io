@@ -20,7 +20,7 @@ project.pages.forEach((p,i)=>{
  button.style.setProperty('--slide-ratio',String(img.width/img.height));img.style.aspectRatio=img.width+' / '+img.height;
  if(display){img.sizes='100vw';img.srcset=display.srcSet;img.src=display.src;}else{img.src=p.image;}
  button.append(img);
- button.addEventListener('click',()=>{lastTrigger=button;zoom.src=project.id==='fin-agent'?(display?.fullSrc||p.image):p.image;zoom.alt=p.title;$('#zoom-title').textContent=p.title;zoomContent.classList.remove('expanded');$('#zoom-size').textContent='放大阅读';dialog.showModal();document.body.style.overflow='hidden';});
+ button.addEventListener('click',()=>{lastTrigger=button;zoom.src=display?.fullSrc||p.image;zoom.alt=p.title;$('#zoom-title').textContent=p.title;zoomContent.classList.remove('expanded');$('#zoom-size').textContent='放大阅读';dialog.showModal();document.body.style.overflow='hidden';});
  const caption=document.createElement('figcaption');const title=document.createElement('span');title.textContent=p.title;const count=document.createElement('span');count.textContent=String(i+1).padStart(2,'0')+' / '+project.pages.length;caption.append(title,count);caption.className='sr-only';figure.append(button,caption);
  if(p.notes){const section=document.createElement('section');section.className='note-entry';section.id='note-'+(i+1);const heading=document.createElement('h3');heading.textContent=String(i+1).padStart(2,'0')+' · '+p.title;const note=document.createElement('p');note.textContent=p.notes;section.append(heading,note);$('#notes-content').append(section);}
  $('#case-pages').append(figure);const option=document.createElement('option');option.value=figure.id;option.textContent=(i+1)+' · '+p.title;$('#page-picker').append(option);
