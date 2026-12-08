@@ -9,128 +9,128 @@ window.SITE = {
   "category": "AI 产品 · 任务编排",
   "year": "2026",
   "color": "#e2ddf4",
-  "cover": "/case-assets/fin-20261208-00.png",
+  "cover": "/optimized/fin-dec08-01-744c2eec8-3840.webp",
   "intro": "让 AI 执行，成为人可控的协作。",
   "description": "从分散的会话走向完整的任务协作，围绕整体进度、异常接手与修改边界，建立可理解、可追踪的财务 Agent 体验。",
   "scope": "体验架构 / 交互设计 / AI 协作",
   "pages": [
     {
       "title": "封面",
-      "image": "/case-assets/fin-20261208-00.png",
+      "image": "/optimized/fin-dec08-01-744c2eec8-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
-      "title": "封面",
-      "image": "/case-assets/fin-20261208-01.png",
-      "width": 3840,
-      "height": 3678
-    },
-    {
       "title": "项目背景",
-      "image": "/case-assets/fin-20261208-02.png",
+      "image": "/optimized/fin-dec08-02-c8c88c8b7-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "业务特点与架构错配",
-      "image": "/case-assets/fin-20261208-03.png",
+      "image": "/optimized/fin-dec08-03-c9c3dd290-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "一期现状 · 用户仍在管理整条流程",
-      "image": "/case-assets/fin-20261208-04.png",
+      "image": "/optimized/fin-dec08-04-eccb00b87-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "一期现状 · 用户仍在管理整条流程",
-      "image": "/case-assets/fin-20261208-05.png",
+      "image": "/optimized/fin-dec08-05-86fb3e169-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "我的角色和切入",
-      "image": "/case-assets/fin-20261208-06.png",
+      "image": "/optimized/fin-dec08-06-4fbd26aa1-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
-      "title": "项目内容 07",
-      "image": "/case-assets/fin-20261208-07.png",
+      "title": "项目概览",
+      "image": "/optimized/fin-dec08-07-8d06f3831-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
-      "title": "项目内容 08",
-      "image": "/case-assets/fin-20261208-08.png",
+      "title": "财务任务协作",
+      "image": "/optimized/fin-dec08-08-4984af910-3840.webp",
+      "width": 3840,
+      "height": 3678
+    },
+    {
+      "title": "设计目标",
+      "image": "/optimized/fin-dec08-09-11b6934a9-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "统一组织，但保留差异",
-      "image": "/case-assets/fin-20261208-09.png",
+      "image": "/optimized/fin-dec08-10-4f21391e6-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "配置如何兼顾共性与差异",
-      "image": "/case-assets/fin-20261208-10.png",
+      "image": "/optimized/fin-dec08-11-03545a573-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "配置如何兼顾共性与差异",
-      "image": "/case-assets/fin-20261208-11.png",
+      "image": "/optimized/fin-dec08-12-3facf109c-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "看清整体，也定位卡点",
-      "image": "/case-assets/fin-20261208-12.png",
+      "image": "/optimized/fin-dec08-13-cc3cd2494-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "从总览下钻到具体步骤",
-      "image": "/case-assets/fin-20261208-13.png",
+      "image": "/optimized/fin-dec08-14-869d096fd-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "从总览下钻到具体步骤",
-      "image": "/case-assets/fin-20261208-14.png",
+      "image": "/optimized/fin-dec08-15-517159ed8-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "人工接手时做什么",
-      "image": "/case-assets/fin-20261208-15.png",
+      "image": "/optimized/fin-dec08-16-cfa4fe19c-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "项目回顾 · 我的判断与贡献",
-      "image": "/case-assets/fin-20261208-16.png",
+      "image": "/optimized/fin-dec08-17-c5030b48f-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "业务由人定义，AI 在任务中执行",
-      "image": "/case-assets/fin-20261208-17.png",
+      "image": "/optimized/fin-dec08-18-a2137b0da-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "从财务任务协作，走向企业能力复用",
-      "image": "/case-assets/fin-20261208-18.png",
+      "image": "/optimized/fin-dec08-19-6303ddd9b-3840.webp",
       "width": 3840,
       "height": 2160
     },
     {
       "title": "从财务任务协作，走向企业能力复用",
-      "image": "/case-assets/fin-20261208-19.png",
+      "image": "/optimized/fin-dec08-20-c3bbe4111-3840.webp",
       "width": 3840,
       "height": 2160
     }
