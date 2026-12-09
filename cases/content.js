@@ -40,7 +40,7 @@ window.SITE = {
     },
     {
       "title": "一期现状 · 用户仍在管理整条流程",
-      "image": "/optimized/fin-dec08-05-86fb3e169-3840.webp",
+      "image": "/optimized/fin-dec08-05-8e44ec005-3840.webp",
       "width": 3840,
       "height": 2160
     },
