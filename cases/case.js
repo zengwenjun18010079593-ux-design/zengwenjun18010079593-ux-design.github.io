@@ -18,7 +18,7 @@ project.pages.forEach((p,i)=>{
  img.alt=p.title;img.loading=i===0?'eager':'lazy';img.decoding='async';img.fetchPriority=i===0?'high':'auto';
  img.width=display?.width||p.width||3840;img.height=display?.height||p.height||((project.id==='fin-agent'&&i===15)?4162:2160);
  button.style.setProperty('--slide-ratio',String(img.width/img.height));img.style.aspectRatio=img.width+' / '+img.height;
- if(display){img.sizes='100vw';img.srcset=display.srcSet;img.src=display.src;}else{img.src=p.image;}
+ if(display){img.sizes='100vw';img.srcset=display.srcSet.split(", ").filter(entry=>parseInt(entry.split(" ").pop(),10)<=1920).join(", ") || display.srcSet;img.src=display.src;}else{img.src=p.image;}
  button.append(img);
  button.addEventListener('click',()=>{lastTrigger=button;zoom.src=display?.fullSrc||p.image;zoom.alt=p.title;$('#zoom-title').textContent=p.title;zoomContent.classList.remove('expanded');$('#zoom-size').textContent='放大阅读';dialog.showModal();document.body.style.overflow='hidden';});
  const caption=document.createElement('figcaption');const title=document.createElement('span');title.textContent=p.title;const count=document.createElement('span');count.textContent=String(i+1).padStart(2,'0')+' / '+project.pages.length;caption.append(title,count);caption.className='sr-only';figure.append(button,caption);
