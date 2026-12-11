@@ -452,7 +452,7 @@ window.SITE = {
       "subtitle": "从组件复用到 AI 可调用的设计决策",
       "year": "2026",
       "intro": "让设计判断，持续有效。",
-      "description": "围绕关键组件建设、场景规范、跨团队推广和交付验收，梳理 B 端体验标准从搭建到治理的实践。当前收录 17 页，作品材料约完成 2/3，后续内容持续补充。",
+      "description": "围绕组件建设、场景规范、跨团队治理与交付验收，展示设计规范从建设到 AI 调用的实践。",
       "scope": "组件库建设 / 场景规范 / 跨团队治理 / 交付验收",
       "pages": [
         {
@@ -573,6 +573,83 @@ window.SITE = {
           "notes": "",
           "height": 1080,
           "width": 1920
+        },
+        {
+          "title": "让 AI 生成页面，也能遵循设计判断",
+          "image": "/case-assets/components-skill-18.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "已有设计规范和 PRD，为什么 AI 仍难生成可用页面？",
+          "image": "/case-assets/components-skill-19.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "通过 Skill，串联从业务需求到页面检查的过程",
+          "image": "/case-assets/components-skill-20.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "将设计规范分类组织，让 AI 按任务查找",
+          "image": "/case-assets/components-skill-21.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "把组件选用和交互判断，写成明确规则",
+          "image": "/case-assets/components-skill-22.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "沉淀常用页面结构，减少重复设计与生成",
+          "image": "/case-assets/components-skill-23.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "生成页面前，先把业务需求整理清楚",
+          "image": "/case-assets/components-skill-24.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "在生成前暴露待确认项，减少理解偏差",
+          "image": "/case-assets/components-skill-25.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "从页面生成到体验检查",
+          "image": "/case-assets/components-skill-26.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "迭代机制：让一次问题发现帮助下一次页面生成",
+          "image": "/case-assets/components-skill-27.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
+        },
+        {
+          "title": "让设计判断贯穿 AI 页面生成",
+          "image": "/case-assets/components-skill-28.png",
+          "width": 3840,
+          "height": 2160,
+          "notes": ""
         }
       ]
     },
