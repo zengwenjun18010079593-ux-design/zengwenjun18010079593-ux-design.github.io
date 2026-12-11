@@ -1,0 +1,39 @@
+/* 精选项目：保留原有项目数据和弹窗，调整展示布局。 */
+html.home-fullpage #work.SelectedWork_section__ChX1a { padding-top: clamp(48px, 7vh, 84px); padding-bottom: 48px; }
+#work .SelectedWork_head__oBf6x { align-items: flex-start; text-align: left; margin-bottom: 36px; }
+html.home-fullpage #work .SelectedWork_accordion__XrHxW, #work .SelectedWork_accordion__XrHxW { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 24px); height: auto; min-height: 0; align-items: start; }
+#work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { display: flex; flex-direction: column; width: 100%; height: auto; min-width: 0; padding: 0; border-radius: 0; overflow: visible; clip-path: none; background: transparent; color: var(--dark, #171717); text-align: left; transition: none; }
+#work .SelectedWork_card__iBRKi:focus-visible { outline: 2px solid #255ff1; outline-offset: 6px; }
+#work .SelectedWork_cover__emcqF, #work .SelectedWork_active__6Dpm4 .SelectedWork_cover__emcqF { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; filter: none; transform: none; }
+#work .SelectedWork_cover__emcqF::after { display: none; }
+#work .SelectedWork_cover__emcqF img, #work .SelectedWork_card__iBRKi:not(.SelectedWork_active__6Dpm4) .SelectedWork_cover__emcqF img { width: 100%; height: 100%; padding: 0; object-fit: contain; opacity: 1; }
+#work .SelectedWork_collapsed__6yKSZ { display: none; }
+#work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z { position: static; width: 100%; padding: 18px 0 0; display: block; opacity: 1; transform: none; pointer-events: auto; transition: none; }
+#work .SelectedWork_expanded__2zy5z > div:first-child:empty { display: none; }
+#work .SelectedWork_category__boTyv, html.home-fullpage #work .SelectedWork_category__boTyv { margin: 0 0 12px; color: #777; font-size: 12px; letter-spacing: .04em; line-height: 1.5; opacity: 1; }
+#work .SelectedWork_name__4DDtN, html.home-fullpage #work .SelectedWork_name__4DDtN { margin: 0 0 10px; color: var(--dark, #171717); font-size: clamp(19px, 1.5vw, 26px); line-height: 1.3; letter-spacing: 0; }
+#work .SelectedWork_desc__l1ccF, html.home-fullpage #work .SelectedWork_desc__l1ccF { margin: 0 0 14px; color: #646464; font-size: 14px; line-height: 1.6; opacity: 1; }
+#work .SelectedWork_footer__FluNi { align-items: center; gap: 10px; }
+#work .SelectedWork_tags__3CGNf { gap: 5px; }
+#work .SelectedWork_tags__3CGNf li, html.home-fullpage #work .SelectedWork_tags__3CGNf li { padding: 4px 8px; border: 1px solid #d5d5d5; color: #666; font-size: 11px; backdrop-filter: none; }
+#work .SelectedWork_cta__lkqNN, html.home-fullpage #work .SelectedWork_cta__lkqNN { padding: 4px 0; background: transparent; color: #222; font-size: 13px; }
+@media (max-width: 1000px) { html.home-fullpage #work .SelectedWork_accordion__XrHxW, #work .SelectedWork_accordion__XrHxW { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { html.home-fullpage #work.SelectedWork_section__ChX1a { padding-top: 54px; padding-bottom: 54px; } html.home-fullpage #work .SelectedWork_accordion__XrHxW, #work .SelectedWork_accordion__XrHxW { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Fin Agent：两列排列，图片保持原比例，高度随宽度适配。 */
+.ProjectGallery_dialogBody__7PzTT[data-project-id="fin-agent"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 8px; padding: 0 8px 8px; }
+.ProjectGallery_dialogBody__7PzTT[data-project-id="fin-agent"] .ProjectGallery_description__mujy_, .ProjectGallery_dialogBody__7PzTT[data-project-id="fin-agent"] .ProjectGallery_empty__qbFgK { grid-column: 1 / -1; }
+.ProjectGallery_dialogBody__7PzTT[data-project-id="fin-agent"] .ProjectGallery_slide__1ckCq, .ProjectGallery_dialogBody__7PzTT[data-project-id="fin-agent"] .ProjectGallery_slide__1ckCq + .ProjectGallery_slide__1ckCq { width: 100%; max-height: none; margin: 0; align-self: start; }
+.ProjectGallery_dialogBody__7PzTT[data-project-id="fin-agent"] .ProjectGallery_slide__1ckCq img { width: 100%; max-width: 100%; height: auto; max-height: none; }
+/* 第二张图是横版，修正旧尺寸信息造成的空白。 */
+.ProjectGallery_dialogBody__7PzTT[data-project-id="fin-agent"] .ProjectGallery_slide__1ckCq[data-image*="fin-dec08-02-"] { aspect-ratio: 16 / 9; }
+
+/* 首页版块顺序：精选项目先于关于我。 */
+main.HomeExperience_page__6CnMx { display: flex; flex-direction: column; }
+main.HomeExperience_page__6CnMx > #top { order: 0; }
+main.HomeExperience_page__6CnMx > #intro { order: 1; }
+main.HomeExperience_page__6CnMx > #work { order: 2; }
+main.HomeExperience_page__6CnMx > #about-overview { order: 3; }
+main.HomeExperience_page__6CnMx > #all-projects { order: 4; }
+main.HomeExperience_page__6CnMx > #approach { order: 5; }
+main.HomeExperience_page__6CnMx > #contact { order: 6; }
