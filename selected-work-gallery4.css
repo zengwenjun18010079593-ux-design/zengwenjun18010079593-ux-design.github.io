@@ -1,17 +1,12 @@
 /* 精选项目：保留原有项目数据和弹窗，调整展示布局。 */
 html.home-fullpage #work.SelectedWork_section__ChX1a { padding-top: clamp(48px, 7vh, 84px); padding-bottom: 48px; }
-#work .SelectedWork_head__oBf6x { align-items: flex-start; text-align: left; margin-bottom: 36px; }
+#work .SelectedWork_head__oBf6x { align-items: center; text-align: center; margin-bottom: 36px; }
 html.home-fullpage #work .SelectedWork_accordion__XrHxW, #work .SelectedWork_accordion__XrHxW { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 24px); height: auto; min-height: 0; align-items: start; }
 #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { display: flex; flex-direction: column; width: 100%; height: auto; min-width: 0; padding: 0; border-radius: 0; overflow: visible; clip-path: none; background: transparent; color: var(--dark, #171717); text-align: left; transition: none; }
-#work .SelectedWork_card__iBRKi:focus-visible { outline: 2px solid #255ff1; outline-offset: 6px; }
+#work .SelectedWork_card__iBRKi:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
 #work .SelectedWork_cover__emcqF, #work .SelectedWork_active__6Dpm4 .SelectedWork_cover__emcqF { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; filter: none; transform: none; }
-#work .SelectedWork_cover__emcqF::after { display: none; }
 html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4DDtN, #work .SelectedWork_card__iBRKi:first-child .SelectedWork_name__4DDtN, html.home-fullpage #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_name__4DDtN { font-size: 32px; white-space: normal; overflow-wrap: anywhere; }
 
-/* 悬停仅整体缩放，保持卡片尺寸与内部布局稳定。 */
-#work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { transform: scale(1); transform-origin: center; transition: transform .22s ease; }
-@media (hover: hover) { #work .SelectedWork_card__iBRKi:hover, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4:hover { transform: scale(1.02); z-index: 2; } }
-@media (prefers-reduced-motion: reduce) { #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { transition: none; } }
 #work .SelectedWork_cover__emcqF img, #work .SelectedWork_card__iBRKi:not(.SelectedWork_active__6Dpm4) .SelectedWork_cover__emcqF img { width: 100%; height: 100%; padding: 0; object-fit: contain; opacity: 1; }
 #work .SelectedWork_collapsed__6yKSZ { display: none; }
 #work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z { position: static; width: 100%; padding: 18px 0 0; display: block; opacity: 1; transform: none; pointer-events: auto; transition: none; }
@@ -81,9 +76,6 @@ html.home-fullpage #work.SelectedWork_section__ChX1a { padding-top: clamp(88px, 
 html.home-fullpage #work .SelectedWork_accordion__XrHxW { column-gap: 30px; row-gap: 64px; }
 #work .SelectedWork_cover__emcqF, #work .SelectedWork_active__6Dpm4 .SelectedWork_cover__emcqF { aspect-ratio: 16 / 10; border-radius: 12px; background: #f3f4f6; }
 #work .SelectedWork_cover__emcqF img, #work .SelectedWork_card__iBRKi:not(.SelectedWork_active__6Dpm4) .SelectedWork_cover__emcqF img { transition: transform .35s ease; }
-#work .SelectedWork_cover__emcqF::after { display: block; content: '查看完整案例 ↗'; position: absolute; inset: auto 16px 16px auto; padding: 11px 16px; border-radius: 24px; background: #1b1b1d; color: #fff; font-size: 12px; line-height: 1; opacity: 0; transform: translateY(5px); transition: opacity .2s ease, transform .2s ease; }
-#work .SelectedWork_card__iBRKi:hover .SelectedWork_cover__emcqF img, #work .SelectedWork_card__iBRKi:focus-visible .SelectedWork_cover__emcqF img { transform: scale(1.025); }
-#work .SelectedWork_card__iBRKi:hover .SelectedWork_cover__emcqF::after, #work .SelectedWork_card__iBRKi:focus-visible .SelectedWork_cover__emcqF::after { opacity: 1; transform: translateY(0); }
 #work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z { padding-top: 20px; }
 #work .SelectedWork_name__4DDtN, html.home-fullpage #work .SelectedWork_name__4DDtN { margin-bottom: 14px; font-size: clamp(21px, 1.65vw, 26px); }
 #work .SelectedWork_desc__l1ccF, html.home-fullpage #work .SelectedWork_desc__l1ccF { max-width: 48em; line-height: 1.8; }
@@ -91,7 +83,6 @@ html.home-fullpage #work .SelectedWork_accordion__XrHxW { column-gap: 30px; row-
 #work .SelectedWork_tags__3CGNf li + li::before { content: '/'; margin: 0 7px 0 2px; color: #aaa; }
 #work .SelectedWork_cta__lkqNN, html.home-fullpage #work .SelectedWork_cta__lkqNN { padding: 8px 0; }
 @media (max-width: 600px) { html.home-fullpage #work .SelectedWork_accordion__XrHxW { row-gap: 40px; } }
-@media (prefers-reduced-motion: reduce) { #work .SelectedWork_cover__emcqF img, #work .SelectedWork_cover__emcqF::after { transition: none; } }
 
 /* 精选项目：参考卡片式网格，大屏四列，窄屏自适应。 */
 @media (min-width: 1001px) {
@@ -100,7 +91,6 @@ html.home-fullpage #work .SelectedWork_accordion__XrHxW { column-gap: 30px; row-
   html.home-fullpage #work .SelectedWork_accordion__XrHxW { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 }
 #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { box-sizing: border-box; height: 100%; padding: 16px; border-radius: 12px; background: #f3f3f3; transition: background .2s ease; }
-#work .SelectedWork_card__iBRKi:hover { background: #ebebeb; }
 #work .SelectedWork_cover__emcqF, #work .SelectedWork_active__6Dpm4 .SelectedWork_cover__emcqF { flex: 0 0 auto; border-radius: 5px; }
 #work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z { display: flex; flex: 1; flex-direction: column; padding-top: 20px; }
 #work .SelectedWork_name__4DDtN, html.home-fullpage #work .SelectedWork_name__4DDtN { font-size: clamp(19px, 1.4vw, 23px); }
@@ -110,8 +100,7 @@ html.home-fullpage #work .SelectedWork_accordion__XrHxW { column-gap: 30px; row-
 
 /* 精选项目沿用封面灰底和半透明玻璃卡片。 */
 #work.SelectedWork_section__ChX1a { background: #e5e4ec; }
-#work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { background: rgba(255, 255, 255, .48); border: 1px solid rgba(255, 255, 255, .42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-#work .SelectedWork_card__iBRKi:hover, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4:hover { background: rgba(255, 255, 255, .58); }
+#work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { background: rgba(255, 255, 255, .48); border: 1px solid rgba(255, 255, 255, .42); }
 
 /* 长标题随卡片宽度缩放，保持完整单行显示。 */
 #work .SelectedWork_card__iBRKi:first-child { container-type: inline-size; }
@@ -121,7 +110,6 @@ html.home-fullpage #work .SelectedWork_accordion__XrHxW { column-gap: 30px; row-
 html.home-fullpage #work.SelectedWork_section__ChX1a, #work.SelectedWork_section__ChX1a { background: #000; color: #f5f5f5; }
 #work .SelectedWork_head__oBf6x, #work .SelectedWork_head__oBf6x h2 { color: #f5f5f5; }
 #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { background: #191919; border-color: #191919; color: #f5f5f5; backdrop-filter: none; -webkit-backdrop-filter: none; }
-#work .SelectedWork_card__iBRKi:hover, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4:hover { background: #222; }
 #work .SelectedWork_name__4DDtN, html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_cta__lkqNN, html.home-fullpage #work .SelectedWork_cta__lkqNN { color: #f1f1f1; }
 #work .SelectedWork_desc__l1ccF, html.home-fullpage #work .SelectedWork_desc__l1ccF, #work .SelectedWork_category__boTyv, html.home-fullpage #work .SelectedWork_category__boTyv, #work .SelectedWork_tags__3CGNf li, html.home-fullpage #work .SelectedWork_tags__3CGNf li { color: #b7b7b7; }
 
@@ -157,12 +145,11 @@ html.home-fullpage #work.SelectedWork_section__ChX1a { display: block; min-heigh
 html.home-fullpage #work .SelectedWork_head__oBf6x { max-width: 1200px; margin: 0 auto 56px; }
 html.home-fullpage #work .SelectedWork_accordion__XrHxW, #work .SelectedWork_accordion__XrHxW { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; }
 #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { min-height: 0; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; }
-#work .SelectedWork_card__iBRKi:hover, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4:hover { background: transparent; }
 #work .SelectedWork_cover__emcqF, #work .SelectedWork_active__6Dpm4 .SelectedWork_cover__emcqF { aspect-ratio: 16 / 9; border-radius: 8px; background: #171717; }
 #work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z { padding: 22px 0 0; }
 #work .SelectedWork_category__boTyv, html.home-fullpage #work .SelectedWork_category__boTyv { color: #999; font-size: 12px; margin-bottom: 14px; }
-html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4DDtN, #work .SelectedWork_card__iBRKi:first-child .SelectedWork_name__4DDtN { font-size: clamp(20px, 2vw, 26px); line-height: 1.35; white-space: normal; margin-bottom: 12px; }
-#work .SelectedWork_desc__l1ccF, html.home-fullpage #work .SelectedWork_desc__l1ccF { color: #aaa; font-size: 14px; line-height: 1.8; margin-bottom: 18px; }
+html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4DDtN, #work .SelectedWork_card__iBRKi:first-child .SelectedWork_name__4DDtN { font-size: clamp(20px, 2vw, 26px); line-height: 1.35; white-space: normal; margin-bottom: 8px; }
+#work .SelectedWork_desc__l1ccF, html.home-fullpage #work .SelectedWork_desc__l1ccF { color: #aaa; font-size: 14px; line-height: 1.8; margin-bottom: 10px; }
 #work .SelectedWork_footer__FluNi { padding-top: 16px; border-top: 1px solid #303030; }
 #work .SelectedWork_tags__3CGNf li, html.home-fullpage #work .SelectedWork_tags__3CGNf li { color: #999; }
 @media (max-width: 600px) {
@@ -172,7 +159,7 @@ html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4D
 }
 
 /* 分割线位于每个项目内容的底部。 */
-#work .SelectedWork_footer__FluNi { border-top: 0; border-bottom: 1px solid #303030; padding: 4px 0 18px; }
+#work .SelectedWork_footer__FluNi { border-top: 0; border-bottom: 1px solid #303030; padding: 4px 0 12px; }
 
 /* 精选项目：左侧一个重点案例，右侧三个横向案例。 */
 @media (min-width: 1001px) {
@@ -182,9 +169,8 @@ html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4D
   #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_cover__emcqF { aspect-ratio: 16 / 10; }
   #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_expanded__2zy5z { padding: 0; }
   #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_category__boTyv { margin-bottom: 8px; }
-  html.home-fullpage #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_name__4DDtN { font-size: clamp(18px, 1.5vw, 22px); margin-bottom: 8px; }
-  #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_desc__l1ccF { font-size: 13px; line-height: 1.55; margin-bottom: 10px; }
-  #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_footer__FluNi { padding-bottom: 12px; }
+  html.home-fullpage #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_name__4DDtN { font-size: clamp(18px, 1.5vw, 22px); }
+  #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_desc__l1ccF { font-size: 13px; line-height: 1.55; }
 }
 
 #work .SelectedWork_footer__FluNi { border: 0; }
@@ -194,7 +180,6 @@ html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4D
   html.home-fullpage #work .SelectedWork_accordion__XrHxW, #work .SelectedWork_accordion__XrHxW { max-width: 1440px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; gap: 20px; align-items: stretch; }
   html.home-fullpage #work .SelectedWork_head__oBf6x { max-width: 1440px; }
   #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4, #work .SelectedWork_card__iBRKi:not(:first-child) { display: flex; flex-direction: column; grid-column: auto; grid-row: auto; gap: 0; min-height: clamp(550px, 62vh, 660px); height: 100%; padding: 16px; border-radius: 12px; background: #191919; }
-  #work .SelectedWork_card__iBRKi:hover, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4:hover { background: #222; }
   #work .SelectedWork_cover__emcqF, #work .SelectedWork_active__6Dpm4 .SelectedWork_cover__emcqF, #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_cover__emcqF { aspect-ratio: 16 / 10; }
   #work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z, #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_expanded__2zy5z { padding: 20px 0 0; }
   html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4DDtN, #work .SelectedWork_card__iBRKi:first-child .SelectedWork_name__4DDtN, html.home-fullpage #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_name__4DDtN { font-size: min(25px, 1.3cqw); white-space: nowrap; }
@@ -205,30 +190,88 @@ html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4D
 #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4 { position: relative; overflow: hidden; min-height: 550px; padding: 0; border-radius: 12px; isolation: isolate; }
 #work .SelectedWork_cover__emcqF, #work .SelectedWork_active__6Dpm4 .SelectedWork_cover__emcqF { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; z-index: -2; }
 #work .SelectedWork_cover__emcqF img, #work .SelectedWork_card__iBRKi:not(.SelectedWork_active__6Dpm4) .SelectedWork_cover__emcqF img { object-fit: cover; }
-#work .SelectedWork_card__iBRKi::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.03) 20%, rgba(0,0,0,.78) 62%, rgba(0,0,0,.94) 100%); }
 #work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z { margin-top: auto; padding: 180px 20px 20px; flex: 0 0 auto; }
 #work .SelectedWork_category__boTyv, html.home-fullpage #work .SelectedWork_category__boTyv, #work .SelectedWork_desc__l1ccF, html.home-fullpage #work .SelectedWork_desc__l1ccF, #work .SelectedWork_tags__3CGNf li, html.home-fullpage #work .SelectedWork_tags__3CGNf li { color: #ddd; }
 @media (min-width: 1001px) { #work .SelectedWork_card__iBRKi, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4, #work .SelectedWork_card__iBRKi:not(:first-child) { min-height: clamp(550px, 62vh, 660px); padding: 0; } #work .SelectedWork_expanded__2zy5z, html.home-fullpage #work .SelectedWork_expanded__2zy5z, #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_expanded__2zy5z { padding: 180px 20px 20px; } }
 
 /* 临时纯色封面，原项目图片保留，方便后续替换。 */
 #work .SelectedWork_card__iBRKi .SelectedWork_cover__emcqF img { visibility: hidden; }
+#work .SelectedWork_cover__emcqF::after { display: none; }
 #work .SelectedWork_card__iBRKi:nth-child(1) .SelectedWork_cover__emcqF { background: #0755ed !important; }
 #work .SelectedWork_card__iBRKi:nth-child(2) .SelectedWork_cover__emcqF { background: #5d3ddb !important; }
 #work .SelectedWork_card__iBRKi:nth-child(3) .SelectedWork_cover__emcqF { background: #008d5d !important; }
 #work .SelectedWork_card__iBRKi:nth-child(4) .SelectedWork_cover__emcqF { background: #b34318 !important; }
-#work .SelectedWork_card__iBRKi::after { background: none; }
 html.home-fullpage #work .SelectedWork_accordion__XrHxW, #work .SelectedWork_accordion__XrHxW { gap: 12px; }
 @media (min-width: 1001px) {
   html.home-fullpage #work .SelectedWork_name__4DDtN, #work .SelectedWork_name__4DDtN, #work .SelectedWork_card__iBRKi:first-child .SelectedWork_name__4DDtN, html.home-fullpage #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_name__4DDtN { font-size: min(27px, 1.4cqw); }
 }
 #work .SelectedWork_category__boTyv, html.home-fullpage #work .SelectedWork_category__boTyv { position: absolute; top: 20px; left: 20px; right: 20px; margin: 0; }
-#work .SelectedWork_cover__emcqF::after { display: none; }
 
 
-/* 最终标题字号和悬停效果。 */
+/* 项目标题字号。 */
 html.home-fullpage #work .SelectedWork_card__iBRKi .SelectedWork_name__4DDtN, #work .SelectedWork_card__iBRKi .SelectedWork_name__4DDtN { font-size: 32px; white-space: normal; overflow-wrap: anywhere; }
-@media (hover: hover) { #work .SelectedWork_card__iBRKi:hover, #work .SelectedWork_card__iBRKi.SelectedWork_active__6Dpm4:hover { transform: scale(1.02); z-index: 2; } }
 
 html.home-fullpage #work .SelectedWork_card__iBRKi:not(:first-child) .SelectedWork_name__4DDtN { font-size: 32px; white-space: normal; overflow-wrap: anywhere; }
 
 #work .SelectedWork_card__iBRKi .SelectedWork_name__4DDtN { font-size: 32px !important; white-space: normal; }
+
+/* 由网格统一卡片高度，让较长的内容撑开整行。 */
+html.home-fullpage #work .SelectedWork_accordion__XrHxW,
+#work .SelectedWork_accordion__XrHxW {
+  grid-template-rows: none;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+html #work .SelectedWork_accordion__XrHxW > .SelectedWork_card__iBRKi {
+  box-sizing: border-box;
+  grid-area: auto;
+  align-self: stretch;
+  height: auto;
+  min-height: 550px;
+  transform: none;
+  transition: none;
+}
+@media (min-width: 1001px) {
+  html #work .SelectedWork_accordion__XrHxW > .SelectedWork_card__iBRKi {
+    min-height: clamp(550px, 62vh, 660px);
+  }
+}
+
+/* 标题随卡片宽度缩放，保持封面文案的两行排版。 */
+#work .SelectedWork_card__iBRKi { container-type: inline-size; }
+#work .SelectedWork_card__iBRKi .SelectedWork_name__4DDtN { font-size: clamp(20px, 8cqw, 32px) !important; }
+#work .SelectedWork_card__iBRKi:first-child { container-type: inline-size; }
+
+/* 四列时共用文字行，标签换行也不会把标题和简介顶高。 */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1001px) {
+    html.home-fullpage #work .SelectedWork_accordion__XrHxW,
+    #work .SelectedWork_accordion__XrHxW {
+      min-height: clamp(550px, 62vh, 660px);
+      grid-template-rows: minmax(180px, 1fr) repeat(3, auto);
+      row-gap: 0;
+    }
+
+    html #work .SelectedWork_accordion__XrHxW > .SelectedWork_card__iBRKi {
+      display: grid;
+      grid-row: 1 / span 4;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+      container-type: normal;
+      padding: 0 20px 20px;
+    }
+
+    html #work .SelectedWork_accordion__XrHxW .SelectedWork_expanded__2zy5z,
+    #work .SelectedWork_expanded__2zy5z > div:last-child {
+      display: contents;
+    }
+
+    html #work .SelectedWork_accordion__XrHxW .SelectedWork_card__iBRKi .SelectedWork_name__4DDtN {
+      font-size: clamp(20px, calc(2cqw - .72px), 32px) !important;
+      grid-row: 2;
+      align-self: start;
+    }
+    #work .SelectedWork_desc__l1ccF { grid-row: 3; align-self: start; }
+    #work .SelectedWork_footer__FluNi { grid-row: 4; align-self: start; margin-top: 0; }
+  }
+}
