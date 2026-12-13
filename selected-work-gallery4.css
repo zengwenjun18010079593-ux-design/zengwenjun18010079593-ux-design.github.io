@@ -389,3 +389,30 @@ html #work .SelectedWork_accordion__XrHxW > .SelectedWork_card__iBRKi {
     text-overflow: ellipsis;
   }
 }
+
+/* Fin Agent 按阅读区宽度排版，长图随内容滚动。 */
+figure[data-image^="/optimized/fin-dec08-"],
+figure[data-image^="/optimized/fin-dec08-"] img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* 以原图比例预留加载空间，避免错误的缩略图尺寸撑开卡片。 */
+figure[data-image^="/optimized/fin-dec08-"] {
+  aspect-ratio: 16 / 9;
+  align-items: start;
+}
+figure[data-image^="/optimized/fin-dec08-08-"] {
+  aspect-ratio: 3840 / 3678;
+}
+figure[data-image^="/optimized/fin-dec08-"] img {
+  aspect-ratio: auto 16 / 9;
+}
+figure[data-image^="/optimized/fin-dec08-08-"] img {
+  aspect-ratio: auto 3840 / 3678;
+}
+/* 末页保留目录定位空间，图片仍贴顶。 */
+.project-dialog-layout .ProjectGallery_dialogBody__7PzTT > figure[data-image^="/optimized/fin-dec08-"]:last-child {
+  align-content: start;
+}
