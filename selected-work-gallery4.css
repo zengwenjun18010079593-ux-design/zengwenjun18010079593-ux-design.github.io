@@ -441,3 +441,7 @@ dialog.resume-stage:not([open]) {display:block; visibility:hidden; pointer-event
   dialog.resume-stage[open] {animation:resume-reveal 75ms ease-out}
   @keyframes resume-reveal {from{opacity:.55}to{opacity:1}}
 }
+
+@media (max-width:720px) {
+  .Hero_bg__CkeFF {overflow:hidden}
+}

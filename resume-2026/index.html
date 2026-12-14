@@ -30,6 +30,13 @@ header aside{font-size:13px;border:none;padding:0;margin:0}header aside div{padd
 header .portfolio-back{position:absolute;top:8px;left:6%;display:inline-flex;align-items:center;gap:7px;min-height:40px;font-size:14px;line-height:20px;color:#38383d;text-decoration:none}
 @media screen and (max-width:760px){header .portfolio-back{left:5%;top:2px}header{padding-top:52px}}
 @media print{header .portfolio-back{display:none}}
+
+@media screen and (max-width:760px){
+ .introScreen header{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:0}
+ .introScreen header>div{grid-area:1/1;padding-top:24px}
+ .introScreen header img{position:static;grid-area:1/2;width:100%;height:clamp(204px,48vw,248px);justify-self:center;object-fit:cover;object-position:center top;align-self:end}
+ .introScreen header aside{grid-area:2/1/3/3;margin-top:18px}
+}
 </style>
 <main><div class="introScreen"><header><a class="portfolio-back" href="/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2m5-5L2 8l5 5"/></svg>Back to Portfolio</a><script>
 document.querySelector('.portfolio-back').addEventListener('click', event => {
