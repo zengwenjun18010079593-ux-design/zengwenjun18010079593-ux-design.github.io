@@ -1,36 +1,80 @@
 (() => {
-  let dialog, entry, position;
-  function show() {
+  let dialog, entry, position, active = false;
+  function prepare() {
     if (dialog) return;
     entry = document.querySelector('.resume-entry');
-    position = [scrollX, scrollY];
-    dialog = document.createElement('dialog');
-    dialog.setAttribute('aria-label', '简历');
-    dialog.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;background:#e7e7ec;overflow:hidden';
+    if (!entry) return;
+    const panel = dialog = document.createElement('dialog');
+    panel.setAttribute('aria-label', '简历');
+    panel.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;background:#e7e7ec;overflow:hidden';
     const frame = document.createElement('iframe');
     frame.title = '曾文军 · 资深 UX 设计师';
     frame.style.cssText = 'display:block;border:0;width:100%;height:100%';
+    let ready = false;
+    function reveal() {
+      if (!ready || !active || dialog !== panel || panel.open) return;
+      panel.showModal();
+      frame.focus();
+    }
+    panel.addEventListener('resume-open', reveal);
+    panel.addEventListener('cancel', e => { e.preventDefault(); back(); });
+    frame.addEventListener('load', async () => {
+      const doc = frame.contentDocument;
+      if (!doc?.querySelector('.portfolio-back')) {
+        if (active && dialog === panel) location.replace(entry.href);
+        panel.remove();
+        if (dialog === panel) dialog = null;
+        return;
+      }
+      doc.addEventListener('click', e => {
+        if (!e.target.closest('.portfolio-back,header>div>a') || modified(e)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        back();
+      }, true);
+      const photo = doc.querySelector('header img');
+      await Promise.all([doc.fonts.ready, photo?.decode().catch(() => {})]);
+      ready = true;
+      requestAnimationFrame(reveal);
+    }, {once:true});
     frame.src = entry.href;
-    dialog.append(frame);
-    document.body.append(dialog);
-    dialog.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
-    dialog.showModal();
-    frame.focus();
+    panel.append(frame);
+    document.body.append(panel);
   }
-  document.addEventListener('click', e => {
-    const link = e.target.closest('.resume-entry');
-    if (!link || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    show();
-    History.prototype.pushState.call(history, {resumeView:true}, '', link.href);
-  });
-  window.addEventListener('popstate', e => {
-    if (e.state?.resumeView) return show();
-    if (!dialog) return;
-    dialog.close();
-    dialog.remove();
+  function modified(e) {
+    return e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
+  }
+  function show() {
+    if (active) return;
+    prepare();
+    active = true;
+    position = [scrollX, scrollY];
+    dialog.dispatchEvent(new Event('resume-open'));
+  }
+  function close() {
+    if (!active) return;
+    active = false;
+    dialog?.close();
+    dialog?.remove();
     dialog = null;
     entry.focus({preventScroll:true});
     window.scrollTo({left:position[0],top:position[1],behavior:'instant'});
+  }
+  function back() {
+    if (!active) return;
+    close();
+    history.back();
+  }
+  for (const type of ['pointerover','focusin']) {
+    document.addEventListener(type, e => { if (e.target.closest('.resume-entry')) prepare(); });
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.resume-entry');
+    if (!link || e.defaultPrevented || modified(e)) return;
+    e.preventDefault();
+    if (active) return;
+    show();
+    History.prototype.pushState.call(history, {resumeView:true}, '', link.href);
   });
+  window.addEventListener('popstate', e => e.state?.resumeView ? show() : close());
 })();

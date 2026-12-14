@@ -424,3 +424,13 @@ figure[data-image^="/optimized/fin-dec08-08-"] img {
  .Header_burger__9ocpS::after,.resume-entry{font-size:13px}
 }
 @media(max-width:345px){.Header_header__KwdYD{padding-inline:8px;gap:4px}.Header_header__KwdYD .Header_actions__dQYHE{gap:4px}.Header_header__KwdYD .Header_burger__9ocpS{padding:0 2px}}
+
+.Header_header__KwdYD .Header_actions__dQYHE :is(.resume-entry, .Header_burger__9ocpS) {
+  color: inherit;
+  background-color: transparent;
+  opacity: .7;
+  transition: opacity .2s ease;
+}
+.Header_header__KwdYD .Header_actions__dQYHE :is(.resume-entry, .Header_burger__9ocpS):is(:hover, :focus-visible, [aria-expanded="true"]) {
+  opacity: 1;
+}
