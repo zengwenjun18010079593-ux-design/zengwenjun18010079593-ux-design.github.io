@@ -434,3 +434,10 @@ figure[data-image^="/optimized/fin-dec08-08-"] img {
 .Header_header__KwdYD .Header_actions__dQYHE :is(.resume-entry, .Header_burger__9ocpS):is(:hover, :focus-visible, [aria-expanded="true"]) {
   opacity: 1;
 }
+
+dialog.resume-stage::backdrop {background:transparent}
+dialog.resume-stage:not([open]) {display:block; visibility:hidden; pointer-events:none}
+@media (prefers-reduced-motion:no-preference) {
+  dialog.resume-stage[open] {animation:resume-reveal 75ms ease-out}
+  @keyframes resume-reveal {from{opacity:.55}to{opacity:1}}
+}

@@ -1,11 +1,12 @@
 (() => {
   let dialog, entry, position, active = false;
   function prepare() {
-    if (dialog) return;
+    if (dialog?.isConnected) return;
     entry = document.querySelector('.resume-entry');
     if (!entry) return;
     const panel = dialog = document.createElement('dialog');
     panel.setAttribute('aria-label', '简历');
+    panel.className = 'resume-stage';
     panel.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:none;background:#e7e7ec;overflow:hidden';
     const frame = document.createElement('iframe');
     frame.title = '曾文军 · 资深 UX 设计师';
@@ -13,8 +14,9 @@
     let ready = false;
     function reveal() {
       if (!ready || !active || dialog !== panel || panel.open) return;
+      frame.contentWindow.scrollTo(0, 0);
       panel.showModal();
-      frame.focus();
+      frame.focus({preventScroll:true});
     }
     panel.addEventListener('resume-open', reveal);
     panel.addEventListener('cancel', e => { e.preventDefault(); back(); });
@@ -34,8 +36,9 @@
       }, true);
       const photo = doc.querySelector('header img');
       await Promise.all([doc.fonts.ready, photo?.decode().catch(() => {})]);
+      if (panel !== dialog) return;
       ready = true;
-      requestAnimationFrame(reveal);
+      reveal();
     }, {once:true});
     frame.src = entry.href;
     panel.append(frame);
@@ -47,6 +50,7 @@
   function show() {
     if (active) return;
     prepare();
+    entry = document.querySelector('.resume-entry');
     active = true;
     position = [scrollX, scrollY];
     dialog.dispatchEvent(new Event('resume-open'));
@@ -55,8 +59,7 @@
     if (!active) return;
     active = false;
     dialog?.close();
-    dialog?.remove();
-    dialog = null;
+    dialog?.querySelector("iframe").contentWindow.scrollTo(0, 0);
     entry.focus({preventScroll:true});
     window.scrollTo({left:position[0],top:position[1],behavior:'instant'});
   }
@@ -65,6 +68,9 @@
     close();
     history.back();
   }
+  // Keep the laid-out resume available across visits without blocking the homepage.
+  document.addEventListener('resume-host-ready', prepare);
+  if (document.documentElement.dataset.resumeHost) prepare();
   for (const type of ['pointerover','focusin']) {
     document.addEventListener(type, e => { if (e.target.closest('.resume-entry')) prepare(); });
   }
